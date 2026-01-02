@@ -1,0 +1,368 @@
+{\rtf1\ansi\ansicpg874\cocoartf2867
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\froman\fcharset0 Times-Roman;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww28600\viewh15360\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs24 \cf0 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 <!DOCTYPE html>\
+<html lang="th">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>Pharmacist Pang Chatbot</title>\
+    <!-- Import Thai Font -->\
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;700&display=swap" rel="stylesheet">\
+    <!-- Font Awesome for Icons -->\
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">\
+    \
+    <style>\
+        :root \{\
+            /* Palette: Dark Olive Green Theme */\
+            --primary-olive: #3b4d25;      /* \uc0\u3648 \u3586 \u3637 \u3618 \u3623 \u3617 \u3632 \u3585 \u3629 \u3585 \u3648 \u3586 \u3657 \u3617 \u3617 \u3634 \u3585  (Header) */\
+            --secondary-olive: #556b2f;    /* \uc0\u3648 \u3586 \u3637 \u3618 \u3623 \u3617 \u3632 \u3585 \u3629 \u3585  (User Bubble) */\
+            --light-olive: #8f9e72;        /* \uc0\u3648 \u3586 \u3637 \u3618 \u3623 \u3629 \u3656 \u3629 \u3609  (Accents) */\
+            --bg-overlay: rgba(28, 36, 18, 0.85); /* \uc0\u3626 \u3637 \u3648 \u3588 \u3621 \u3639 \u3629 \u3610 \u3614 \u3639 \u3657 \u3609 \u3627 \u3621 \u3633 \u3591  */\
+            --chat-bg: #f4f6f0;            /* \uc0\u3614 \u3639 \u3657 \u3609 \u3627 \u3621 \u3633 \u3591 \u3585 \u3621 \u3656 \u3629 \u3591 \u3649 \u3594 \u3607  */\
+        \}\
+\
+        body, html \{\
+            height: 100%;\
+            margin: 0;\
+            font-family: 'Sarabun', sans-serif;\
+            overflow: hidden; /* Prevent body scroll */\
+        \}\
+\
+        /* Background Setting */\
+        .background-container \{\
+            position: absolute;\
+            top: 0;\
+            left: 0;\
+            width: 100%;\
+            height: 100%;\
+            /* \uc0\u3619 \u3641 \u3611 \u3614 \u3639 \u3657 \u3609 \u3627 \u3621 \u3633 \u3591 \u3618 \u3634  + \u3626 \u3637 \u3648 \u3586 \u3637 \u3618 \u3623 \u3617 \u3632 \u3585 \u3629 \u3585 \u3648 \u3586 \u3657 \u3617 \u3607 \u3633 \u3610  */\
+            background: linear-gradient(var(--bg-overlay), var(--bg-overlay)), \
+                        url('https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=2030&auto=format&fit=crop');\
+            background-size: cover;\
+            background-position: center;\
+            display: flex;\
+            justify-content: center;\
+            align-items: center;\
+            z-index: -1;\
+        \}\
+\
+        /* Main Chat Window */\
+        .chat-window \{\
+            width: 90%;\
+            max-width: 450px;\
+            height: 85vh;\
+            background-color: var(--chat-bg);\
+            border-radius: 20px;\
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);\
+            display: flex;\
+            flex-direction: column;\
+            overflow: hidden;\
+            position: relative;\
+            border: 1px solid #4a5d3a;\
+        \}\
+\
+        /* Header */\
+        .chat-header \{\
+            background-color: var(--primary-olive);\
+            color: white;\
+            padding: 15px 20px;\
+            display: flex;\
+            align-items: center;\
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);\
+        \}\
+\
+        .avatar \{\
+            width: 50px;\
+            height: 50px;\
+            background-color: white;\
+            border-radius: 50%;\
+            display: flex;\
+            justify-content: center;\
+            align-items: center;\
+            margin-right: 15px;\
+            border: 2px solid var(--light-olive);\
+            overflow: hidden;\
+        \}\
+\
+        .avatar img \{\
+            width: 100%;\
+            height: 100%;\
+            object-fit: cover;\
+        \}\
+\
+        .header-info h2 \{\
+            margin: 0;\
+            font-size: 1.2rem;\
+            font-weight: 700;\
+        \}\
+\
+        .header-info p \{\
+            margin: 0;\
+            font-size: 0.8rem;\
+            color: #dbe4c8;\
+            display: flex;\
+            align-items: center;\
+        \}\
+\
+        .status-dot \{\
+            width: 8px;\
+            height: 8px;\
+            background-color: #76ff03;\
+            border-radius: 50%;\
+            margin-right: 5px;\
+            display: inline-block;\
+        \}\
+\
+        /* Chat Messages Area */\
+        .chat-messages \{\
+            flex: 1;\
+            padding: 20px;\
+            overflow-y: auto;\
+            display: flex;\
+            flex-direction: column;\
+            gap: 15px;\
+            /* \uc0\u3621 \u3634 \u3618 \u3609 \u3657 \u3635 \u3592 \u3634 \u3591 \u3654  \u3651 \u3609 \u3585 \u3621 \u3656 \u3629 \u3591 \u3649 \u3594 \u3607  */\
+            background-image: radial-gradient(#ccd5bd 1px, transparent 1px);\
+            background-size: 20px 20px;\
+        \}\
+\
+        /* Scrollbar Styling */\
+        .chat-messages::-webkit-scrollbar \{\
+            width: 6px;\
+        \}\
+        .chat-messages::-webkit-scrollbar-thumb \{\
+            background-color: rgba(0,0,0,0.2);\
+            border-radius: 10px;\
+        \}\
+\
+        /* Bubbles */\
+        .message \{\
+            max-width: 80%;\
+            padding: 12px 16px;\
+            border-radius: 15px;\
+            font-size: 0.95rem;\
+            line-height: 1.5;\
+            position: relative;\
+            animation: fadeIn 0.3s ease;\
+        \}\
+\
+        @keyframes fadeIn \{\
+            from \{ opacity: 0; transform: translateY(10px); \}\
+            to \{ opacity: 1; transform: translateY(0); \}\
+        \}\
+\
+        .bot-message \{\
+            align-self: flex-start;\
+            background-color: white;\
+            color: #333;\
+            border-bottom-left-radius: 2px;\
+            border: 1px solid #e0e0e0;\
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);\
+        \}\
+\
+        .bot-message strong \{\
+            color: var(--primary-olive);\
+        \}\
+\
+        .user-message \{\
+            align-self: flex-end;\
+            background-color: var(--secondary-olive);\
+            color: white;\
+            border-bottom-right-radius: 2px;\
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);\
+        \}\
+\
+        .timestamp \{\
+            font-size: 0.7rem;\
+            margin-top: 5px;\
+            display: block;\
+            text-align: right;\
+            opacity: 0.7;\
+        \}\
+\
+        /* Input Area */\
+        .chat-input-area \{\
+            padding: 15px;\
+            background-color: white;\
+            border-top: 1px solid #ddd;\
+            display: flex;\
+            align-items: center;\
+            gap: 10px;\
+        \}\
+\
+        .chat-input-area input \{\
+            flex: 1;\
+            padding: 12px 15px;\
+            border-radius: 25px;\
+            border: 1px solid #ccc;\
+            outline: none;\
+            font-family: 'Sarabun', sans-serif;\
+            transition: border-color 0.3s;\
+        \}\
+\
+        .chat-input-area input:focus \{\
+            border-color: var(--secondary-olive);\
+        \}\
+\
+        .send-btn \{\
+            background-color: var(--primary-olive);\
+            color: white;\
+            border: none;\
+            width: 45px;\
+            height: 45px;\
+            border-radius: 50%;\
+            cursor: pointer;\
+            display: flex;\
+            justify-content: center;\
+            align-items: center;\
+            transition: background-color 0.3s, transform 0.1s;\
+        \}\
+\
+        .send-btn:hover \{\
+            background-color: var(--secondary-olive);\
+        \}\
+\
+        .send-btn:active \{\
+            transform: scale(0.95);\
+        \}\
+\
+        .disclaimer \{\
+            font-size: 0.65rem;\
+            text-align: center;\
+            color: #888;\
+            margin-top: -10px;\
+            margin-bottom: 5px;\
+            background-color: #f4f6f0;\
+            padding: 2px;\
+        \}\
+\
+    </style>\
+</head>\
+<body>\
+\
+    <div class="background-container">\
+        <div class="chat-window">\
+            <!-- Header -->\
+            <div class="chat-header">\
+                <div class="avatar">\
+                    <!-- Placeholder avatar icon -->\
+                    <img src="https://cdn-icons-png.flaticon.com/512/3063/3063822.png" alt="Pharmacist">\
+                </div>\
+                <div class="header-info">\
+                    <h2>\uc0\u3648 \u3616 \u3626 \u3633 \u3594 \u3585 \u3619 \u3611 \u3634 \u3591 </h2>\
+                    <p><span class="status-dot"></span>\uc0\u3629 \u3629 \u3609 \u3652 \u3621 \u3609 \u3660  | \u3611 \u3619 \u3638 \u3585 \u3625 \u3634 \u3648 \u3619 \u3639 \u3656 \u3629 \u3591 \u3618 \u3634 </p>\
+                </div>\
+            </div>\
+\
+            <!-- Chat Area -->\
+            <div class="chat-messages" id="chatMessages">\
+                <!-- Welcome Message -->\
+                <div class="message bot-message">\
+                    \uc0\u3626 \u3623 \u3633 \u3626 \u3604 \u3637 \u3588 \u3619 \u3633 \u3610  \u3612 \u3617  <strong>\u3648 \u3616 \u3626 \u3633 \u3594 \u3585 \u3619 \u3611 \u3634 \u3591 </strong> \u3618 \u3636 \u3609 \u3604 \u3637 \u3651 \u3627 \u3657 \u3588 \u3635 \u3611 \u3619 \u3638 \u3585 \u3625 \u3634 \u3648 \u3619 \u3639 \u3656 \u3629 \u3591 \u3618 \u3634 \u3588 \u3619 \u3633 \u3610  \u55356 \u57151 <br><br>\
+                    \uc0\u3623 \u3633 \u3609 \u3609 \u3637 \u3657 \u3588 \u3640 \u3603 \u3617 \u3637 \u3629 \u3634 \u3585 \u3634 \u3619 \u3648 \u3592 \u3655 \u3610 \u3611 \u3656 \u3623 \u3618 \u3605 \u3619 \u3591 \u3652 \u3627 \u3609  \u3627 \u3619 \u3639 \u3629 \u3629 \u3618 \u3634 \u3585 \u3626 \u3629 \u3610 \u3606 \u3634 \u3617 \u3618 \u3634 \u3605 \u3633 \u3623 \u3652 \u3627 \u3609  \u3651 \u3627 \u3657 \u3612 \u3617 \u3594 \u3656 \u3623 \u3618 \u3604 \u3641 \u3651 \u3627 \u3657 \u3652 \u3627 \u3617 \u3588 \u3619 \u3633 \u3610 ?\
+                    <span class="timestamp">\uc0\u3605 \u3629 \u3609 \u3609 \u3637 \u3657 </span>\
+                </div>\
+            </div>\
+\
+            <div class="disclaimer">\
+                *\uc0\u3586 \u3657 \u3629 \u3617 \u3641 \u3621 \u3609 \u3637 \u3657 \u3648 \u3611 \u3655 \u3609 \u3588 \u3635 \u3649 \u3609 \u3632 \u3609 \u3635 \u3648 \u3610 \u3639 \u3657 \u3629 \u3591 \u3605 \u3657 \u3609  \u3627 \u3634 \u3585 \u3629 \u3634 \u3585 \u3634 \u3619 \u3619 \u3640 \u3609 \u3649 \u3619 \u3591 \u3650 \u3611 \u3619 \u3604 \u3614 \u3610 \u3649 \u3614 \u3607 \u3618 \u3660 \
+            </div>\
+\
+            <!-- Input Area -->\
+            <div class="chat-input-area">\
+                <input type="text" id="userInput" placeholder="\uc0\u3614 \u3636 \u3617 \u3614 \u3660 \u3594 \u3639 \u3656 \u3629 \u3618 \u3634  \u3627 \u3619 \u3639 \u3629 \u3629 \u3634 \u3585 \u3634 \u3619 ..." onkeypress="handleKeyPress(event)">\
+                <button class="send-btn" onclick="sendMessage()">\
+                    <i class="fa-solid fa-paper-plane"></i>\
+                </button>\
+            </div>\
+        </div>\
+    </div>\
+\
+    <script>\
+        // \uc0\u3600 \u3634 \u3609 \u3586 \u3657 \u3629 \u3617 \u3641 \u3621 \u3618 \u3634  10 \u3619 \u3634 \u3618 \u3585 \u3634 \u3619  (\u3592 \u3635 \u3621 \u3629 \u3591 )\
+        const drugDatabase = \{\
+            "paracetamol": "\uc0\u55357 \u56458  **Paracetamol (\u3614 \u3634 \u3619 \u3634 \u3648 \u3595 \u3605 \u3634 \u3617 \u3629 \u3621 )**\\n\u3626 \u3619 \u3619 \u3614 \u3588 \u3640 \u3603 : \u3621 \u3604 \u3652 \u3586 \u3657  \u3610 \u3619 \u3619 \u3648 \u3607 \u3634 \u3629 \u3634 \u3585 \u3634 \u3619 \u3611 \u3623 \u3604 \\n\u3623 \u3636 \u3608 \u3637 \u3651 \u3594 \u3657 : \u3588 \u3619 \u3633 \u3657 \u3591 \u3621 \u3632  1 \u3648 \u3617 \u3655 \u3604  \u3607 \u3640 \u3585  4-6 \u3594 \u3617 . (\u3627 \u3657 \u3634 \u3617 \u3648 \u3585 \u3636 \u3609  8 \u3648 \u3617 \u3655 \u3604 /\u3623 \u3633 \u3609 )\\n\u9888 \u65039  \u3619 \u3632 \u3623 \u3633 \u3591 : \u3627 \u3657 \u3634 \u3617 \u3651 \u3594 \u3657 \u3651 \u3609 \u3612 \u3641 \u3657 \u3611 \u3656 \u3623 \u3618 \u3650 \u3619 \u3588 \u3605 \u3633 \u3610 ",\
+            "\uc0\u3614 \u3634 \u3619 \u3634 ": "\u55357 \u56458  **Paracetamol (\u3614 \u3634 \u3619 \u3634 \u3648 \u3595 \u3605 \u3634 \u3617 \u3629 \u3621 )**\\n\u3626 \u3619 \u3619 \u3614 \u3588 \u3640 \u3603 : \u3621 \u3604 \u3652 \u3586 \u3657  \u3610 \u3619 \u3619 \u3648 \u3607 \u3634 \u3629 \u3634 \u3585 \u3634 \u3619 \u3611 \u3623 \u3604 \\n\u3623 \u3636 \u3608 \u3637 \u3651 \u3594 \u3657 : \u3588 \u3619 \u3633 \u3657 \u3591 \u3621 \u3632  1 \u3648 \u3617 \u3655 \u3604  \u3607 \u3640 \u3585  4-6 \u3594 \u3617 . (\u3627 \u3657 \u3634 \u3617 \u3648 \u3585 \u3636 \u3609  8 \u3648 \u3617 \u3655 \u3604 /\u3623 \u3633 \u3609 )\\n\u9888 \u65039  \u3619 \u3632 \u3623 \u3633 \u3591 : \u3627 \u3657 \u3634 \u3617 \u3651 \u3594 \u3657 \u3651 \u3609 \u3612 \u3641 \u3657 \u3611 \u3656 \u3623 \u3618 \u3650 \u3619 \u3588 \u3605 \u3633 \u3610 ",\
+            "cpm": "\uc0\u55357 \u56458  **Chlorpheniramine (CPM)**\\n\u3626 \u3619 \u3619 \u3614 \u3588 \u3640 \u3603 : \u3649 \u3585 \u3657 \u3649 \u3614 \u3657  \u3621 \u3604 \u3609 \u3657 \u3635 \u3617 \u3641 \u3585  (\u3594 \u3609 \u3636 \u3604 \u3591 \u3656 \u3623 \u3591 )\\n\u3623 \u3636 \u3608 \u3637 \u3651 \u3594 \u3657 : \u3588 \u3619 \u3633 \u3657 \u3591 \u3621 \u3632  1 \u3648 \u3617 \u3655 \u3604  \u3627 \u3621 \u3633 \u3591 \u3629 \u3634 \u3627 \u3634 \u3619  \u3648 \u3594 \u3657 \u3634 -\u3585 \u3621 \u3634 \u3591 \u3623 \u3633 \u3609 -\u3648 \u3618 \u3655 \u3609 \\n\u9888 \u65039  \u3619 \u3632 \u3623 \u3633 \u3591 : \u3627 \u3657 \u3634 \u3617 \u3586 \u3633 \u3610 \u3619 \u3606 \u3627 \u3621 \u3633 \u3591 \u3585 \u3636 \u3609 \u3618 \u3634 ",\
+            "\uc0\u3649 \u3614 \u3657 ": "\u3606 \u3657 \u3634 \u3649 \u3614 \u3657 \u3629 \u3634 \u3585 \u3634 \u3624  \u3617 \u3637 \u3609 \u3657 \u3635 \u3617 \u3641 \u3585  \u3612 \u3617 \u3649 \u3609 \u3632 \u3609 \u3635 \u3648 \u3611 \u3655 \u3609 \u3605 \u3633 \u3623 \u3609 \u3637 \u3657 \u3588 \u3619 \u3633 \u3610 :\\n\\n1. **CPM** (\u3591 \u3656 \u3623 \u3591 ) \u3585 \u3636 \u3609 \u3627 \u3621 \u3633 \u3591 \u3629 \u3634 \u3627 \u3634 \u3619  3 \u3617 \u3639 \u3657 \u3629 \\n2. **Cetirizine** (\u3652 \u3617 \u3656 \u3591 \u3656 \u3623 \u3591 ) \u3585 \u3636 \u3609 \u3623 \u3633 \u3609 \u3621 \u3632  1 \u3648 \u3617 \u3655 \u3604 \u3585 \u3656 \u3629 \u3609 \u3609 \u3629 \u3609 \\n\\n\u3588 \u3609 \u3652 \u3586 \u3657 \u3626 \u3632 \u3604 \u3623 \u3585 \u3649 \u3610 \u3610 \u3652 \u3627 \u3609 \u3604 \u3637 \u3588 \u3619 \u3633 \u3610 ?",\
+            "amoxicillin": "\uc0\u55357 \u56458  **Amoxicillin**\\n\u3626 \u3619 \u3619 \u3614 \u3588 \u3640 \u3603 : \u3618 \u3634 \u3590 \u3656 \u3634 \u3648 \u3594 \u3639 \u3657 \u3629 \u3649 \u3610 \u3588 \u3607 \u3637 \u3648 \u3619 \u3637 \u3618  (\u3648 \u3592 \u3655 \u3610 \u3588 \u3629 \u3605 \u3636 \u3604 \u3648 \u3594 \u3639 \u3657 \u3629 /\u3649 \u3612 \u3621 \u3629 \u3633 \u3585 \u3648 \u3626 \u3610 )\\n\u3623 \u3636 \u3608 \u3637 \u3651 \u3594 \u3657 : \u3588 \u3619 \u3633 \u3657 \u3591 \u3621 \u3632  1-2 \u3648 \u3617 \u3655 \u3604  \u3627 \u3621 \u3633 \u3591 \u3629 \u3634 \u3627 \u3634 \u3619  \u3648 \u3594 \u3657 \u3634 -\u3648 \u3618 \u3655 \u3609  (\u3605 \u3657 \u3629 \u3591 \u3585 \u3636 \u3609 \u3592 \u3609 \u3627 \u3617 \u3604 \u3649 \u3612 \u3591 )\\n\u9888 \u65039  *\u3606 \u3634 \u3617 \u3585 \u3656 \u3629 \u3609 \u3592 \u3656 \u3634 \u3618 :* \u3648 \u3588 \u3618 \u3649 \u3614 \u3657 \u3618 \u3634 \u3585 \u3621 \u3640 \u3656 \u3617  Penicillin \u3652 \u3627 \u3617 \u3588 \u3619 \u3633 \u3610 ?",\
+            "simethicone": "\uc0\u55357 \u56458  **Simethicone**\\n\u3626 \u3619 \u3619 \u3614 \u3588 \u3640 \u3603 : \u3586 \u3633 \u3610 \u3621 \u3617  \u3649 \u3585 \u3657 \u3607 \u3657 \u3629 \u3591 \u3629 \u3639 \u3604 \\n\u3623 \u3636 \u3608 \u3637 \u3651 \u3594 \u3657 : \u3648 \u3588 \u3637 \u3657 \u3618 \u3623  1-2 \u3648 \u3617 \u3655 \u3604  \u3648 \u3623 \u3621 \u3634 \u3617 \u3637 \u3629 \u3634 \u3585 \u3634 \u3619 ",\
+            "ibuprofen": "\uc0\u55357 \u56458  **Ibuprofen**\\n\u3626 \u3619 \u3619 \u3614 \u3588 \u3640 \u3603 : \u3649 \u3585 \u3657 \u3611 \u3623 \u3604 \u3629 \u3633 \u3585 \u3648 \u3626 \u3610  \u3611 \u3623 \u3604 \u3615 \u3633 \u3609 /\u3611 \u3619 \u3632 \u3592 \u3635 \u3648 \u3604 \u3639 \u3629 \u3609 \\n\u3623 \u3636 \u3608 \u3637 \u3651 \u3594 \u3657 : 1 \u3648 \u3617 \u3655 \u3604  \u3627 \u3621 \u3633 \u3591 \u3629 \u3634 \u3627 \u3634 \u3619 \u3607 \u3633 \u3609 \u3607 \u3637  (\u3627 \u3657 \u3634 \u3617 \u3607 \u3657 \u3629 \u3591 \u3623 \u3656 \u3634 \u3591 )\\n\u9888 \u65039  \u3619 \u3632 \u3623 \u3633 \u3591 : \u3627 \u3657 \u3634 \u3617 \u3651 \u3594 \u3657 \u3651 \u3609 \u3588 \u3609 \u3649 \u3614 \u3657  NSAIDs \u3627 \u3619 \u3639 \u3629 \u3650 \u3619 \u3588 \u3585 \u3619 \u3632 \u3648 \u3614 \u3634 \u3632 ",\
+            "cetirizine": "\uc0\u55357 \u56458  **Cetirizine**\\n\u3626 \u3619 \u3619 \u3614 \u3588 \u3640 \u3603 : \u3649 \u3585 \u3657 \u3649 \u3614 \u3657  \u3621 \u3604 \u3609 \u3657 \u3635 \u3617 \u3641 \u3585  (\u3652 \u3617 \u3656 \u3591 \u3656 \u3623 \u3591 )\\n\u3623 \u3636 \u3608 \u3637 \u3651 \u3594 \u3657 : \u3623 \u3633 \u3609 \u3621 \u3632  1 \u3648 \u3617 \u3655 \u3604  \u3585 \u3656 \u3629 \u3609 \u3609 \u3629 \u3609 ",\
+            "ors": "\uc0\u55357 \u56458  **ORS (\u3648 \u3585 \u3621 \u3639 \u3629 \u3649 \u3619 \u3656 )**\\n\u3626 \u3619 \u3619 \u3614 \u3588 \u3640 \u3603 : \u3607 \u3604 \u3649 \u3607 \u3609 \u3609 \u3657 \u3635 \u3592 \u3634 \u3585 \u3607 \u3657 \u3629 \u3591 \u3648 \u3626 \u3637 \u3618 \\n\u3623 \u3636 \u3608 \u3637 \u3651 \u3594 \u3657 : \u3592 \u3636 \u3610 \u3648 \u3619 \u3639 \u3656 \u3629 \u3618 \u3654  \u3649 \u3607 \u3609 \u3609 \u3657 \u3635 \u3648 \u3611 \u3621 \u3656 \u3634 \\n\u9888 \u65039  \u3619 \u3632 \u3623 \u3633 \u3591 : \u3627 \u3657 \u3634 \u3617 \u3651 \u3594 \u3657 \u3609 \u3657 \u3635 \u3648 \u3585 \u3621 \u3639 \u3629 \u3649 \u3619 \u3656 \u3609 \u3633 \u3585 \u3585 \u3637 \u3628 \u3634 \u3649 \u3607 \u3609 \u3609 \u3632 \u3588 \u3619 \u3633 \u3610 ",\
+            "domperidone": "\uc0\u55357 \u56458  **Domperidone**\\n\u3626 \u3619 \u3619 \u3614 \u3588 \u3640 \u3603 : \u3649 \u3585 \u3657 \u3588 \u3621 \u3639 \u3656 \u3609 \u3652 \u3626 \u3657  \u3629 \u3634 \u3648 \u3592 \u3637 \u3618 \u3609 \\n\u3623 \u3636 \u3608 \u3637 \u3651 \u3594 \u3657 : 1 \u3648 \u3617 \u3655 \u3604  \u3585 \u3656 \u3629 \u3609 \u3629 \u3634 \u3627 \u3634 \u3619  15-30 \u3609 \u3634 \u3607 \u3637 ",\
+            "omeprazole": "\uc0\u55357 \u56458  **Omeprazole**\\n\u3626 \u3619 \u3619 \u3614 \u3588 \u3640 \u3603 : \u3621 \u3604 \u3585 \u3619 \u3604  \u3650 \u3619 \u3588 \u3585 \u3619 \u3632 \u3648 \u3614 \u3634 \u3632 \\n\u3623 \u3636 \u3608 \u3637 \u3651 \u3594 \u3657 : 1 \u3648 \u3617 \u3655 \u3604  \u3585 \u3656 \u3629 \u3609 \u3629 \u3634 \u3627 \u3634 \u3619 \u3648 \u3594 \u3657 \u3634 -\u3648 \u3618 \u3655 \u3609 ",\
+            "bisacodyl": "\uc0\u55357 \u56458  **Bisacodyl**\\n\u3626 \u3619 \u3619 \u3614 \u3588 \u3640 \u3603 : \u3618 \u3634 \u3619 \u3632 \u3610 \u3634 \u3618  \u3649 \u3585 \u3657 \u3607 \u3657 \u3629 \u3591 \u3612 \u3641 \u3585 \\n\u3623 \u3636 \u3608 \u3637 \u3651 \u3594 \u3657 : 2 \u3648 \u3617 \u3655 \u3604  \u3585 \u3656 \u3629 \u3609 \u3609 \u3629 \u3609  (\u3629 \u3629 \u3585 \u3620 \u3607 \u3608 \u3636 \u3660 \u3651 \u3609  6-8 \u3594 \u3617 .)\\n\u9888 \u65039  \u3619 \u3632 \u3623 \u3633 \u3591 : \u3627 \u3657 \u3634 \u3617 \u3651 \u3594 \u3657 \u3648 \u3585 \u3636 \u3609  7 \u3623 \u3633 \u3609 "\
+        \};\
+\
+        function handleKeyPress(event) \{\
+            if (event.key === 'Enter') \{\
+                sendMessage();\
+            \}\
+        \}\
+\
+        function sendMessage() \{\
+            const inputField = document.getElementById('userInput');\
+            const messageText = inputField.value.trim();\
+            \
+            if (messageText === "") return;\
+\
+            // 1. Add User Message\
+            addMessage(messageText, 'user-message');\
+            inputField.value = '';\
+\
+            // 2. Simulate Bot Typing & Reply\
+            setTimeout(() => \{\
+                const response = getBotResponse(messageText);\
+                addMessage(response, 'bot-message');\
+            \}, 600);\
+        \}\
+\
+        function addMessage(text, className) \{\
+            const chatMessages = document.getElementById('chatMessages');\
+            const messageDiv = document.createElement('div');\
+            messageDiv.className = `message $\{className\}`;\
+            \
+            // Convert newlines to <br> and bold markdown to <strong>\
+            let formattedText = text.replace(/\\n/g, '<br>');\
+            formattedText = formattedText.replace(/\\*\\*(.*?)\\*\\*/g, '<strong>$1</strong>');\
+\
+            const timeString = new Date().toLocaleTimeString('th-TH', \{ hour: '2-digit', minute: '2-digit' \});\
+\
+            messageDiv.innerHTML = `$\{formattedText\} <span class="timestamp">$\{timeString\}</span>`;\
+            \
+            chatMessages.appendChild(messageDiv);\
+            chatMessages.scrollTop = chatMessages.scrollHeight;\
+        \}\
+\
+        function getBotResponse(input) \{\
+            const lowerInput = input.toLowerCase();\
+            \
+            // Check database keys\
+            for (let key in drugDatabase) \{\
+                if (lowerInput.includes(key)) \{\
+                    return drugDatabase[key];\
+                \}\
+            \}\
+\
+            // Fallback responses\
+            if (lowerInput.includes("\uc0\u3626 \u3623 \u3633 \u3626 \u3604 \u3637 ") || lowerInput.includes("\u3604 \u3637 \u3588 \u3619 \u3633 \u3610 ") || lowerInput.includes("\u3604 \u3637 \u3588 \u3656 \u3632 ")) \{\
+                return "\uc0\u3626 \u3623 \u3633 \u3626 \u3604 \u3637 \u3588 \u3619 \u3633 \u3610  \u3617 \u3637 \u3629 \u3634 \u3585 \u3634 \u3619 \u3648 \u3592 \u3655 \u3610 \u3611 \u3656 \u3623 \u3618 \u3605 \u3619 \u3591 \u3652 \u3627 \u3609 \u3626 \u3629 \u3610 \u3606 \u3634 \u3617 \u3648 \u3616 \u3626 \u3633 \u3594 \u3611 \u3634 \u3591 \u3652 \u3604 \u3657 \u3648 \u3621 \u3618 \u3609 \u3632 \u3588 \u3619 \u3633 \u3610 ";\
+            \}\
+            \
+            if (lowerInput.includes("\uc0\u3586 \u3629 \u3610 \u3588 \u3640 \u3603 ")) \{\
+                return "\uc0\u3618 \u3636 \u3609 \u3604 \u3637 \u3588 \u3619 \u3633 \u3610  \u3586 \u3629 \u3651 \u3627 \u3657 \u3627 \u3634 \u3618 \u3652 \u3623 \u3654  \u3609 \u3632 \u3588 \u3619 \u3633 \u3610  \u3604 \u3641 \u3649 \u3621 \u3626 \u3640 \u3586 \u3616 \u3634 \u3614 \u3604 \u3657 \u3623 \u3618 \u3588 \u3619 \u3633 \u3610 ";\
+            \}\
+\
+            return "\uc0\u3586 \u3629 \u3629 \u3616 \u3633 \u3618 \u3588 \u3619 \u3633 \u3610  \u3618 \u3634 \u3619 \u3634 \u3618 \u3585 \u3634 \u3619 \u3609 \u3637 \u3657 \u3629 \u3634 \u3592 \u3652 \u3617 \u3656 \u3652 \u3604 \u3657 \u3629 \u3618 \u3641 \u3656 \u3651 \u3609 \u3588 \u3621 \u3633 \u3591 \u3586 \u3657 \u3629 \u3617 \u3641 \u3621 \u3648 \u3610 \u3639 \u3657 \u3629 \u3591 \u3605 \u3657 \u3609 \u3586 \u3629 \u3591 \u3612 \u3617  \u3627 \u3619 \u3639 \u3629 \u3612 \u3617 \u3629 \u3634 \u3592 \u3592 \u3632 \u3652 \u3617 \u3656 \u3648 \u3586 \u3657 \u3634 \u3651 \u3592 \u3588 \u3635 \u3606 \u3634 \u3617  \\n\\n\u3621 \u3629 \u3591 \u3614 \u3636 \u3617 \u3614 \u3660 \u3594 \u3639 \u3656 \u3629 \u3618 \u3634  \u3648 \u3594 \u3656 \u3609  '\u3614 \u3634 \u3619 \u3634 ', '\u3618 \u3634 \u3649 \u3585 \u3657 \u3649 \u3614 \u3657 ', '\u3649 \u3585 \u3657 \u3611 \u3623 \u3604 ' \u3627 \u3619 \u3639 \u3629 \u3619 \u3632 \u3610 \u3640 \u3629 \u3634 \u3585 \u3634 \u3619 \u3652 \u3604 \u3657 \u3648 \u3621 \u3618 \u3588 \u3619 \u3633 \u3610 ";\
+        \}\
+    </script>\
+</body>\
+</html>}
